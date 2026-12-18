@@ -3,9 +3,9 @@ from openai import AsyncOpenAI
 import openai
 
 from forgentra.core.config import Settings, get_settings
+from forgentra.llm.base import LLMProvider
 
-
-class LLMClient:
+class OpenAIProvider(LLMProvider):
 
     def __init__(self, settings: Settings | None = None):
 
@@ -68,5 +68,7 @@ class LLMClient:
             ) from error
     async def close(self) -> None:
       await self.client.close()
+
+
 
     

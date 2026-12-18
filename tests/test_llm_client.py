@@ -7,8 +7,8 @@ from unittest.mock import AsyncMock
 from openai._exceptions import httpx2
 
 from forgentra.core.config import Settings
-from forgentra.llm.client import LLMClient
-
+# from forgentra.llm.client import OpenAIProvider
+from forgentra.llm.client import OpenAIProvider
 
 def test_generate_returns_model_output():
     settings = Settings(
@@ -17,7 +17,7 @@ def test_generate_returns_model_output():
     OPENAI_MODEL="test-default-model"
    )
 
-    llm_client = LLMClient(settings=settings)
+    llm_client = OpenAIProvider(settings=settings)
 
     fake_response = SimpleNamespace(
         output_text="Hello from FORGENTRA!"
@@ -51,7 +51,7 @@ def test_generate_uses_default_model():
         OPENAI_MODEL="test-default-model"
     )
 
-    llm_client = LLMClient(settings=settings)
+    llm_client = OpenAIProvider(settings=settings)
 
     fake_response = SimpleNamespace(
         output_text="Hello from FORGENTRA!"
@@ -77,7 +77,7 @@ def test_generate_handles_authentication_error():
         OPENAI_API_KEY="test-key"
     )
 
-    llm_client = LLMClient(settings=settings)
+    llm_client = OpenAIProvider(settings=settings)
 
     request = httpx2.Request(
         "POST",
@@ -128,7 +128,7 @@ def test_generate_handles_rate_limit_error():
         OPENAI_API_KEY="test-key"
     )
 
-    llm_client = LLMClient(settings=settings)
+    llm_client = OpenAIProvider(settings=settings)
 
     request = httpx2.Request(
         "POST",
@@ -178,7 +178,7 @@ def test_generate_handles_timeout_error():
         OPENAI_API_KEY="test-key"
     )
 
-    llm_client = LLMClient(settings=settings)
+    llm_client = OpenAIProvider(settings=settings)
 
     timeout_error = openai.APITimeoutError(
         request=httpx2.Request(
@@ -218,7 +218,7 @@ def test_generate_handles_connection_error():
         OPENAI_API_KEY="test-key"
     )
 
-    llm_client = LLMClient(settings=settings)
+    llm_client = OpenAIProvider(settings=settings)
 
     connection_error = openai.APIConnectionError(
         request=httpx2.Request(
@@ -258,7 +258,7 @@ def test_generate_handles_api_status_error():
         OPENAI_API_KEY="test-key"
     )
 
-    llm_client = LLMClient(settings=settings)
+    llm_client = OpenAIProvider(settings=settings)
 
     request = httpx2.Request(
         "POST",
@@ -309,7 +309,7 @@ def test_close_closes_openai_client():
         OPENAI_API_KEY="test-key"
     )
 
-    llm_client = LLMClient(settings=settings)
+    llm_client = OpenAIProvider(settings=settings)
 
     close_mock = AsyncMock()
     llm_client.client.close = close_mock
