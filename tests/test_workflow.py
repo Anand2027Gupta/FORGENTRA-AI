@@ -1,4 +1,5 @@
 import pytest
+from forgentra.schemas.architecture import Architecture
 from pydantic import ValidationError
 
 from forgentra.orchestration.workflow import WorkflowState
@@ -84,3 +85,34 @@ def test_workflow_can_store_prd_and_development_plan():
 
     assert workflow.prd == prd
     assert workflow.development_plan == plan
+
+
+
+def test_workflow_can_store_architecture():
+
+    architecture = Architecture(
+        project_name="Job Portal",
+        architecture_overview=(
+            "A web-based job portal with frontend "
+            "and backend components."
+        )
+    )
+
+    workflow = WorkflowState(
+        workflow_id="wf-001",
+        user_request="Build a job portal",
+        architecture=architecture
+    )
+
+    assert workflow.architecture == architecture
+    assert isinstance(workflow.architecture, Architecture)
+
+
+def test_workflow_architecture_defaults_to_none():
+
+    workflow = WorkflowState(
+        workflow_id="wf-001",
+        user_request="Build a job portal"
+    )
+
+    assert workflow.architecture is None

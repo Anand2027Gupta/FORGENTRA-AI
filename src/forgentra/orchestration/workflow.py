@@ -1,9 +1,11 @@
+
 from datetime import datetime, timezone
 
 from pydantic import BaseModel, Field
 
 from forgentra.schemas.prd import PRD
 from forgentra.schemas.plan import DevelopmentPlan
+from forgentra.schemas.architecture import Architecture
 from forgentra.orchestration.state import WorkflowStatus
 
 
@@ -19,6 +21,8 @@ class WorkflowState(BaseModel):
     prd: PRD | None = None
 
     development_plan: DevelopmentPlan | None = None
+
+    architecture: Architecture | None = None
 
     error: str | None = None
 

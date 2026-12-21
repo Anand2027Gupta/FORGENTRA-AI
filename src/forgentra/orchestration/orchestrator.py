@@ -1,5 +1,7 @@
+
 import uuid
 
+from forgentra.agents.architect import ArchitectAgent
 from forgentra.agents.product_manager import ProductManagerAgent
 from forgentra.agents.planning import PlanningAgent
 from forgentra.orchestration.workflow import WorkflowState
@@ -14,22 +16,22 @@ class Orchestrator:
     def __init__(
         self,
         product_manager: ProductManagerAgent,
-        planning_agent: PlanningAgent
+        planning_agent: PlanningAgent,
+        architect_agent: ArchitectAgent
     ):
         self.product_manager = product_manager
         self.planning_agent = planning_agent
+        self.architect_agent = architect_agent
 
     def create_workflow(self, user_request: str) -> WorkflowState:
 
         if not user_request.strip():
             raise ValueError("User request cannot be empty.")
 
-        workflow = WorkflowState(
+        return WorkflowState(
             workflow_id=str(uuid.uuid4()),
             user_request=user_request
         )
-
-        return workflow
 
     async def run_workflow(
         self,
@@ -65,7 +67,17 @@ class Orchestrator:
 
             workflow.development_plan = development_plan
 
-            # Stage 3: Mark workflow as completed
+            # Stage 3: Generate Technical Architecture
+            plan_json = development_plan.model_dump_json(indent=2)
+
+            architecture = await self.architect_agent.run(
+                prd_json,
+                plan_json
+            )
+
+            workflow.architecture = architecture
+
+            # Stage 4: Complete Workflow
             workflow.status = transition_to(
                 workflow.status,
                 WorkflowStatus.COMPLETED
